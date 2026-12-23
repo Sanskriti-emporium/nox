@@ -1,0 +1,1111 @@
+{
+  "founderAuth": {},
+  "settings": {
+    "emergencyStop": false,
+    "autoRequireApprovalFromLevel": 2,
+    "founderName": "LA NOX",
+    "organization": "ATLIERS",
+    "preferredModel": "gemini-helium",
+    "fallbackModel": "gemini-3.5-flash-lite",
+    "voiceLocale": "en-IN",
+    "voiceRate": 1,
+    "voicePitch": 0.96,
+    "voiceAutoSpeak": false,
+    "activeProvider": "hybrid_local_first",
+    "localEndpoint": "1307",
+    "localApiFormat": "ollama",
+    "localConnectionMode": "browser",
+    "localModel": "qwen2.5:7b-instruct-q4_K_M",
+    "defaultProviderId": "lm-studio"
+  },
+  "providers": [
+    {
+      "id": "gemini_cloud",
+      "name": "Gemini Cloud Core",
+      "type": "cloud",
+      "endpoint": "Google GenAI Interactions API (Server-Side)",
+      "models": [
+        "gemini-helium",
+        "gemini-3.5-flash-lite"
+      ],
+      "activeModel": "gemini-helium",
+      "status": "healthy",
+      "priority": 1,
+      "maxTimeoutMs": 45000,
+      "retries": 1,
+      "notes": "Primary intelligence engine with Google Search grounding support.",
+      "lastCheckedAt": "2026-12-23T12:41:30.130Z",
+      "lastLatencyMs": 10441
+    },
+    {
+      "id": "ollama_local",
+      "name": "Ollama Local Runtime",
+      "type": "local",
+      "endpoint": "http://127.0.0.1:11434 (Target Windows Host)",
+      "models": [
+        "qwen2.5:7b-instruct-q4_K_M",
+        "llama3.2:3b-instruct"
+      ],
+      "activeModel": "qwen2.5:7b-instruct-q4_K_M",
+      "status": "offline",
+      "priority": 2,
+      "maxTimeoutMs": 60000,
+      "retries": 0,
+      "notes": "Reserved for RTX 4050 6 GB VRAM local execution on Lenovo LOQ. Not reachable from cloud runtime."
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "type": "local",
+      "endpoint": "http://127.0.0.1:31415/v1",
+      "models": [],
+      "activeModel": "",
+      "status": "unconfigured",
+      "priority": 3,
+      "maxTimeoutMs": 60000,
+      "retries": 0,
+      "notes": "Custom OpenAI-compatible endpoint (Server-Side Bridge).",
+      "isCustom": true,
+      "preset": "lmstudio",
+      "apiFormat": "openai",
+      "runsOn": "server",
+      "modelSpecs": [],
+      "headers": [],
+      "apiKeyEnvRef": "CUSTOM_LLM_API_KEY"
+    }
+  ],
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "CEO / Orchestrator",
+      "role": "Central Mission Commander",
+      "description": "Decomposes founder directives, selects minimal specialist agents, delegates work, reviews outputs, and synthesizes executive briefings.",
+      "tools": [
+        "mission_planner",
+        "agent_delegate",
+        "memory_read"
+      ],
+      "permissionCeiling": 2,
+      "contextBoundary": "Full institutional summary + active mission state",
+      "ioContract": "Directive string -> Agent plan JSON + consolidated synthesis",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "research",
+      "name": "Research Agent",
+      "role": "Evidence & Source Analyst",
+      "description": "Conducts grounded web inquiries, extracts verifiable URLs, and flags uncertainty without fabricating citations.",
+      "tools": [
+        "google_search",
+        "url_extract"
+      ],
+      "permissionCeiling": 0,
+      "contextBoundary": "Research query + verified memory context",
+      "ioContract": "Query -> Cited briefing + confidence assessment",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "planning",
+      "name": "Planning Agent",
+      "role": "Systems Architect & Strategist",
+      "description": "Structures execution roadmaps, dependencies, measurable completion criteria, and milestone risks.",
+      "tools": [
+        "roadmap_builder",
+        "risk_matrix"
+      ],
+      "permissionCeiling": 0,
+      "contextBoundary": "Mission objective + constraints + hardware limits",
+      "ioContract": "Goal -> Phased execution plan + dependencies",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "coding",
+      "name": "Coding Agent",
+      "role": "Principal Implementation Engineer",
+      "description": "Designs modular TypeScript/Python architectures, reviews code paths, and proposes testable implementations.",
+      "tools": [
+        "workspace_read",
+        "code_review"
+      ],
+      "permissionCeiling": 1,
+      "contextBoundary": "Technical specs + sandboxed source excerpts",
+      "ioContract": "Spec -> Implementation design + verification checklist",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "memory",
+      "name": "Memory Agent",
+      "role": "Epistemic Custodian",
+      "description": "Distills episodic facts, flags contradictions, deduplicates records, and queues candidate memories for Founder verification.",
+      "tools": [
+        "memory_search",
+        "conflict_check"
+      ],
+      "permissionCeiling": 1,
+      "contextBoundary": "Session outputs + existing memory index",
+      "ioContract": "Output text -> Candidate memory entries marked as assumption",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "data",
+      "name": "Data Analyst",
+      "role": "Quantitative Evaluator",
+      "description": "Analyzes structured tables, JSON hardware profiles, resource budgets, and latency/token telemetry.",
+      "tools": [
+        "validate_json",
+        "workspace_stats"
+      ],
+      "permissionCeiling": 0,
+      "contextBoundary": "Structured datasets + usage telemetry",
+      "ioContract": "Dataset -> Quantitative findings + anomalies",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "security",
+      "name": "Security Agent",
+      "role": "Governance & Threat Auditor",
+      "description": "Evaluates operations against the 5-level permission matrix, checks for unsafe execution patterns, and recommends safeguards.",
+      "tools": [
+        "permission_audit",
+        "hash_file"
+      ],
+      "permissionCeiling": 1,
+      "contextBoundary": "Proposed actions + permission policies",
+      "ioContract": "Action plan -> Threat assessment + required level",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "qa",
+      "name": "Quality Assurance Agent",
+      "role": "Verification Director",
+      "description": "Checks outputs against measurable acceptance criteria, flags gaps, and rejects unverified completion claims.",
+      "tools": [
+        "acceptance_check",
+        "docs_index"
+      ],
+      "permissionCeiling": 0,
+      "contextBoundary": "Agent outputs + completion criteria",
+      "ioContract": "Deliverable -> Pass/Gap evaluation + required fixes",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "execution",
+      "name": "Execution Agent",
+      "role": "Sandboxed Operations Runner",
+      "description": "Executes allowlisted workspace inspections and prepares Level 2-4 gated actions for Founder approval.",
+      "tools": [
+        "workspace_read",
+        "workspace_write",
+        "approval_queue"
+      ],
+      "permissionCeiling": 2,
+      "contextBoundary": "Approved workspace targets only",
+      "ioContract": "Approved task -> Execution record + checksum",
+      "status": "idle",
+      "runsCompleted": 0
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation Agent",
+      "role": "Institutional Archivist",
+      "description": "Maintains technical specifications, changelogs, manuals, and founder acceptance reports.",
+      "tools": [
+        "docs_index",
+        "workspace_read"
+      ],
+      "permissionCeiling": 1,
+      "contextBoundary": "Verified project outcomes + doc vault",
+      "ioContract": "Findings -> Structured markdown artifact",
+      "status": "idle",
+      "runsCompleted": 0
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_f93e789b7b37",
+      "category": "institutional",
+      "subject": "Project Identity & Governance",
+      "content": "CAPODECINA MACHINA is an ATLIERS institutional AI intelligence system owned by Founder LA NOX. All Level 2-4 actions require explicit Founder approval.",
+      "episteme": "verified",
+      "importance": 10,
+      "source": "Master Directive",
+      "tags": [
+        "identity",
+        "atliers",
+        "governance"
+      ],
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "mem_243b3213a4c1",
+      "category": "institutional",
+      "subject": "Target Hardware Envelope",
+      "content": "Target local workstation is a Lenovo LOQ laptop: Intel Core i7 13th Gen, NVIDIA RTX 4050 Laptop GPU (6 GB VRAM), 16 GB RAM, Windows 11 with WSL2 Ubuntu.",
+      "episteme": "verified",
+      "importance": 9,
+      "source": "Master Directive",
+      "tags": [
+        "hardware",
+        "vram",
+        "windows"
+      ],
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "mem_06670d0f4b0b",
+      "category": "procedural",
+      "subject": "V1 Preservation Rule",
+      "content": "Never overwrite the original V1 project at D:\\ATLIERS\\CAPODECINA-MACHINA. Develop all V2 architecture inside a clean isolated workspace.",
+      "episteme": "verified",
+      "importance": 10,
+      "source": "Master Directive",
+      "tags": [
+        "backup",
+        "v1",
+        "policy"
+      ],
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "mem_14d4830eabfa",
+      "category": "semantic",
+      "subject": "Hybrid Provider Strategy",
+      "content": "6 GB VRAM constrains local inference to quantized 4-bit models around 3B-7B parameters. Route deep planning, multi-agent coordination, and search grounding to cloud providers.",
+      "episteme": "verified",
+      "importance": 8,
+      "source": "Architecture Decision M1",
+      "tags": [
+        "models",
+        "routing",
+        "hybrid"
+      ],
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "mem_d6bf170dd3b7",
+      "category": "working",
+      "subject": "Local Voice Calibration",
+      "content": "Voice module defaults to en-IN with Hindi/Hinglish (hi-IN) switchable profile; fallback operates cleanly without microphone hardware.",
+      "episteme": "assumption",
+      "importance": 6,
+      "source": "Voice Engine Init",
+      "tags": [
+        "voice",
+        "hindi",
+        "hinglish"
+      ],
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "thr_e87ef00f6a96",
+      "title": "Command Initialization Briefing",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T12:41:51.477Z",
+      "messages": [
+        {
+          "id": "msg_e403c8794c7d",
+          "role": "assistant",
+          "content": "CAPODECINA MACHINA command core is active for ATLIERS. Persistent memory, multi-agent orchestration, grounded research, sandboxed workspace tools, voice controls, and 5-level governance are wired. Issue a directive, ask in English or Hinglish, or launch a coordinated multi-agent mission.",
+          "model": "gemini-helium",
+          "createdAt": "2026-12-23T11:57:36.437Z"
+        },
+        {
+          "id": "msg_8e893cec757a",
+          "role": "user",
+          "content": "hi",
+          "createdAt": "2026-12-23T12:09:50.363Z"
+        },
+        {
+          "id": "msg_9d3bfdca8497",
+          "role": "assistant",
+          "content": "Ready, LA NOX. \n\nSystems are online within the current governance envelope. State your directive—whether research, architecture, planning, or a multi-agent task.",
+          "model": "gemini-helium",
+          "latencyMs": 3432,
+          "memoryRefs": [
+            "Project Identity & Governance",
+            "Target Hardware Envelope",
+            "V1 Preservation Rule",
+            "Local Voice Calibration"
+          ],
+          "createdAt": "2026-12-23T12:09:53.806Z"
+        },
+        {
+          "id": "msg_3a34a45afbc8",
+          "role": "user",
+          "content": "hi its a test",
+          "createdAt": "2026-12-23T12:41:19.680Z"
+        },
+        {
+          "id": "msg_cc2134eeb8a6",
+          "role": "assistant",
+          "content": "Test received and acknowledged, LA NOX.\n\nCommand core response path is nominal. Ready when you want to issue an actual directive or run a deeper check.",
+          "model": "gemini-helium",
+          "latencyMs": 10441,
+          "memoryRefs": [
+            "Project Identity & Governance",
+            "Target Hardware Envelope",
+            "Local Voice Calibration"
+          ],
+          "createdAt": "2026-12-23T12:41:30.129Z"
+        },
+        {
+          "id": "msg_a3c3ef01c32b",
+          "role": "user",
+          "content": "wich model you are using",
+          "createdAt": "2026-12-23T12:41:51.477Z"
+        }
+      ]
+    }
+  ],
+  "missions": [],
+  "tasks": [
+    {
+      "id": "tsk_d8d1c5b7d534",
+      "title": "M0 · Audit existing V1 repository at D:\\ATLIERS\\CAPODECINA-MACHINA",
+      "description": "Requires local Windows 11 host access; original V1 project remains untouched from this cloud deployment.",
+      "milestone": "M0",
+      "assigneeAgentId": "orchestrator",
+      "priority": "high",
+      "permissionLevel": 0,
+      "status": "BLOCKED",
+      "evidence": "External host path D:\\ATLIERS is unreachable from cloud runtime.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_3ed433e66467",
+      "title": "M1 · System architecture & hybrid routing design",
+      "description": "Define modular provider registry, 7-category memory schema, 5-level permission model, and MARK-LVIII UI system.",
+      "milestone": "M1",
+      "assigneeAgentId": "planning",
+      "priority": "critical",
+      "permissionLevel": 0,
+      "status": "PASSED",
+      "evidence": "Documented in docs/SYSTEM_ARCHITECTURE.md and docs/TECHNOLOGY_SELECTION.md.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_7b1e26825142",
+      "title": "M3 · Core intelligence & provider telemetry",
+      "description": "Server-side Gemini Interactions API wrapper with retry backoff, timeouts, fallback routing, and usage log.",
+      "milestone": "M3",
+      "assigneeAgentId": "coding",
+      "priority": "critical",
+      "permissionLevel": 1,
+      "status": "IMPLEMENTED",
+      "evidence": "server/gemini.ts + /api/providers endpoints active.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_4c2dbfdc17a7",
+      "title": "M4 · 7-category persistent memory & conflict detection",
+      "description": "Disk-persisted atomic store with epistemic tagging, conflict flagging, backup snapshots, and export/import.",
+      "milestone": "M4",
+      "assigneeAgentId": "memory",
+      "priority": "critical",
+      "permissionLevel": 1,
+      "status": "IMPLEMENTED",
+      "evidence": "server/store.ts + Memory Explorer UI active.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_d657526e7a27",
+      "title": "M5 · Voice engine (English & Hindi/Hinglish)",
+      "description": "Web Speech API push-to-talk STT and configurable TTS with graceful hardware fallback.",
+      "milestone": "M5",
+      "assigneeAgentId": "execution",
+      "priority": "medium",
+      "permissionLevel": 0,
+      "status": "IMPLEMENTED",
+      "evidence": "Voice Control Center wired to live AI conversation endpoint.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_0dc88464723b",
+      "title": "M7 · 10-agent orchestration engine",
+      "description": "CEO / Orchestrator decomposes goals and executes specialist agent steps sequentially with audit logging.",
+      "milestone": "M7",
+      "assigneeAgentId": "orchestrator",
+      "priority": "critical",
+      "permissionLevel": 2,
+      "status": "IMPLEMENTED",
+      "evidence": "POST /api/missions runs live Gemini multi-agent workflows.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_4229104485c9",
+      "title": "M9 · Grounded research engine with real citations",
+      "description": "Google Search grounding via Interactions API extracting real url_citation entries.",
+      "milestone": "M9",
+      "assigneeAgentId": "research",
+      "priority": "high",
+      "permissionLevel": 0,
+      "status": "IMPLEMENTED",
+      "evidence": "POST /api/research extracts verified URLs from tool output.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_7a8d61ee6016",
+      "title": "M10 · Founder auth, RBAC approvals & emergency stop",
+      "description": "Scrypt-hashed passcode claim/login, Level 2-4 approval queue, append-only audit log, and Emergency Stop lock.",
+      "milestone": "M10",
+      "assigneeAgentId": "security",
+      "priority": "critical",
+      "permissionLevel": 3,
+      "status": "TESTING",
+      "evidence": "Run diagnostic checks in Logs & Diagnostics to verify gating.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    },
+    {
+      "id": "tsk_635df04e3495",
+      "title": "M13 · Windows 11 executable & installer packaging",
+      "description": "Compile desktop shell (Tauri/Electron) and NSIS/WiX installer for Lenovo LOQ RTX 4050 target.",
+      "milestone": "M13",
+      "assigneeAgentId": "execution",
+      "priority": "high",
+      "permissionLevel": 3,
+      "status": "BLOCKED",
+      "evidence": "Requires Windows 11 build host and Founder sign-off on desktop shell choice.",
+      "createdAt": "2026-12-23T11:57:36.437Z",
+      "updatedAt": "2026-12-23T11:57:36.437Z"
+    }
+  ],
+  "research": [],
+  "approvals": [],
+  "auditLogs": [
+    {
+      "id": "aud_e94d4be93a67",
+      "timestamp": "2026-12-23T12:42:22.403Z",
+      "actor": "Autonomous Cycle",
+      "subsystem": "cycle",
+      "action": "Cycle CYC-F1739F (manual) finished: completed",
+      "level": 1,
+      "outcome": "allowed",
+      "details": "11 stages executed"
+    },
+    {
+      "id": "aud_d89141e96f40",
+      "timestamp": "2026-12-23T12:42:22.398Z",
+      "actor": "Autonomous Audit Engine",
+      "subsystem": "audit",
+      "action": "Completed cycle audit (AUD-97BCA8)",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "Scanned 32 source files. 12 passed, 0 warned, 0 failed. 0 new incident(s) filed."
+    },
+    {
+      "id": "aud_d5a9f8cd62c0",
+      "timestamp": "2026-12-23T12:42:22.375Z",
+      "actor": "Self-Healing Engine",
+      "subsystem": "evolution",
+      "action": "Verified repair REP-CDE7AA (7/7 checks passed)",
+      "level": 1,
+      "outcome": "allowed",
+      "details": "Before: 1/7 pass → After: 7/7 pass"
+    },
+    {
+      "id": "aud_4b5420c6fd5a",
+      "timestamp": "2026-12-23T12:42:22.362Z",
+      "actor": "Self-Healing Engine",
+      "subsystem": "evolution",
+      "action": "Auto-rolled back failed repair REP-8ECF42",
+      "level": 1,
+      "outcome": "blocked",
+      "details": "Before: 1/7 pass → Bad patch: 1/7 pass → Rolled back"
+    },
+    {
+      "id": "aud_bdfcf3daa23a",
+      "timestamp": "2026-12-23T12:42:22.343Z",
+      "actor": "Autonomous Audit Engine",
+      "subsystem": "audit",
+      "action": "Completed manual audit (AUD-391079)",
+      "level": 0,
+      "outcome": "queued",
+      "details": "Scanned 32 source files. 11 passed, 0 warned, 1 failed. 1 new incident(s) filed."
+    },
+    {
+      "id": "aud_60df7b41ed0a",
+      "timestamp": "2026-12-23T12:42:22.326Z",
+      "actor": "Self-Audit Engine",
+      "subsystem": "evolution",
+      "action": "Detected deliberate sandbox defect (INC-45B227)",
+      "level": 1,
+      "outcome": "allowed",
+      "details": "6 failed assertions · checksum 95f124ee2545"
+    },
+    {
+      "id": "aud_fb2cb74ec4a1",
+      "timestamp": "2026-12-23T12:42:05.073Z",
+      "actor": "Workspace Session",
+      "subsystem": "system_hands",
+      "action": "Executed allowlisted tool: validate_json",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "workspace root"
+    },
+    {
+      "id": "aud_8f1f3e88d2e4",
+      "timestamp": "2026-12-23T12:42:01.507Z",
+      "actor": "Workspace Session",
+      "subsystem": "system_hands",
+      "action": "Executed allowlisted tool: docs_index",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "workspace root"
+    },
+    {
+      "id": "aud_908e593aeeea",
+      "timestamp": "2026-12-23T12:42:00.509Z",
+      "actor": "Workspace Session",
+      "subsystem": "system_hands",
+      "action": "Executed allowlisted tool: workspace_stats",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "workspace root"
+    },
+    {
+      "id": "aud_21fbac2b71c0",
+      "timestamp": "2026-12-23T12:41:30.130Z",
+      "actor": "LA NOX",
+      "subsystem": "conversation",
+      "action": "Directive processed via gemini-helium",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "10441ms · ~467 tokens"
+    },
+    {
+      "id": "aud_54833d6385e3",
+      "timestamp": "2026-12-23T12:40:58.207Z",
+      "actor": "Workspace Session",
+      "subsystem": "providers",
+      "action": "Added custom provider: LM Studio (lm-studio)",
+      "level": 1,
+      "outcome": "allowed",
+      "details": "http://127.0.0.1:31415/v1 · 0 model(s) · runsOn=server (secrets excluded from disk)"
+    },
+    {
+      "id": "aud_cc7f0a6dac4e",
+      "timestamp": "2026-12-23T12:11:08.651Z",
+      "actor": "LA NOX",
+      "subsystem": "security",
+      "action": "Founder session authenticated",
+      "level": 3,
+      "outcome": "allowed",
+      "details": "Issued in-memory bearer session token."
+    },
+    {
+      "id": "aud_93d44f0980be",
+      "timestamp": "2026-12-23T12:09:53.807Z",
+      "actor": "LA NOX",
+      "subsystem": "conversation",
+      "action": "Directive processed via gemini-helium",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "3432ms · ~470 tokens"
+    },
+    {
+      "id": "aud_ce118e2f00e7",
+      "timestamp": "2026-12-23T12:05:06.464Z",
+      "actor": "Diagnostic Suite",
+      "subsystem": "qa",
+      "action": "Executed live subsystem verification suite",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "5 passed, 0 failed, 1 blocked"
+    },
+    {
+      "id": "aud_4433e33e5804",
+      "timestamp": "2026-12-23T11:57:36.437Z",
+      "actor": "MACHINA Core",
+      "subsystem": "bootstrap",
+      "action": "Workspace initialized with institutional seed records",
+      "level": 0,
+      "outcome": "allowed",
+      "details": "Created default agent roster, verified baseline memories, and seeded 12 docs in machina_workspace/docs."
+    }
+  ],
+  "modelUsage": [
+    {
+      "id": "use_cf8f642a2129",
+      "providerId": "gemini_cloud",
+      "createdAt": "2026-12-23T12:41:30.130Z",
+      "model": "gemini-helium",
+      "subsystem": "conversation",
+      "latencyMs": 10441,
+      "inputChars": 1716,
+      "outputChars": 151,
+      "estimatedTokens": 467,
+      "status": "fallback"
+    },
+    {
+      "id": "use_fac2ebbc5755",
+      "providerId": "gemini_cloud",
+      "createdAt": "2026-12-23T12:09:53.807Z",
+      "model": "gemini-helium",
+      "subsystem": "conversation",
+      "latencyMs": 3432,
+      "inputChars": 1719,
+      "outputChars": 159,
+      "estimatedTokens": 470,
+      "status": "ok"
+    }
+  ],
+  "oracleEvents": [],
+  "oracleForecasts": [],
+  "auditIncidents": [
+    {
+      "severity": "high",
+      "category": "sandbox_bug",
+      "component": "data/evolution_sandboxes/confidence_calibrator.js",
+      "title": "Sandbox calibration module failing regression assertions",
+      "evidence": "6 failed test(s) detected in isolated sandbox.",
+      "reproductionSteps": "Inspect Bug Detection module and run sandbox tests.",
+      "rootCause": "Logic regression in confidence_calibrator.js.",
+      "proposedSolution": "Launch isolated self-healing repair from Autonomous Repair Center.",
+      "riskTier": "low_reversible",
+      "id": "INC-457055",
+      "timestamp": "2026-12-23T12:42:22.343Z",
+      "repairStatus": "proposal_ready"
+    },
+    {
+      "id": "INC-45B227",
+      "timestamp": "2026-12-23T12:42:22.325Z",
+      "severity": "high",
+      "category": "sandbox_bug",
+      "component": "data/evolution_sandboxes/confidence_calibrator.js",
+      "title": "Brier score calculation & bounds regression detected in calibration module",
+      "evidence": "6/7 sandbox unit/regression checks failed: brier_perfect_true (Expected 0, got 2); brier_half_miss (Expected 0.25, got 1.5); brier_clamped_over_100 (Expected 0, got 2.4); calibrate_subtracts_bias (Expected 50, got 70); calibrate_upper_bound (Expected 99, got 120); calibrate_lower_bound (Expected 1, got -5)",
+      "reproductionSteps": "Run sandbox suite on confidence_calibrator.js with inputs (100,1), (50,1), (140,1), (120,0).",
+      "rootCause": "computeBrier adds p+o instead of squaring (p-o), omits [0,100] clamping; calibrateScore adds bias instead of subtracting and lacks [1,99] clamping.",
+      "proposedSolution": "Restore canonical bounded Brier formula (clamp(prob)/100 - outcome)^2 and bias-subtracting clamped calibrator inside isolated sandbox branch.",
+      "riskTier": "low_reversible",
+      "repairStatus": "repaired_verified",
+      "validationResults": "Before: 1/7 pass → After: 7/7 pass",
+      "resolvedAt": "2026-12-23T12:42:22.373Z"
+    }
+  ],
+  "auditReports": [
+    {
+      "id": "AUD-97BCA8",
+      "ranAt": "2026-12-23T12:42:22.397Z",
+      "trigger": "cycle",
+      "checksPassed": 12,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "incidentsCreated": 0,
+      "durationMs": 8,
+      "summary": "Scanned 32 source files. 12 passed, 0 warned, 0 failed. 0 new incident(s) filed.",
+      "metricsSnapshot": {
+        "memUsedPct": 17.7,
+        "errorRatePct": 0,
+        "avgLatencyMs": 6937,
+        "memoryTotal": 5,
+        "memoryConflicts": 0,
+        "backupsCount": 1,
+        "avgBrierScore": null
+      }
+    },
+    {
+      "id": "AUD-391079",
+      "ranAt": "2026-12-23T12:42:22.343Z",
+      "trigger": "manual",
+      "checksPassed": 11,
+      "checksWarned": 0,
+      "checksFailed": 1,
+      "incidentsCreated": 1,
+      "durationMs": 10,
+      "summary": "Scanned 32 source files. 11 passed, 0 warned, 1 failed. 1 new incident(s) filed.",
+      "metricsSnapshot": {
+        "memUsedPct": 17.4,
+        "errorRatePct": 0,
+        "avgLatencyMs": 6937,
+        "memoryTotal": 5,
+        "memoryConflicts": 0,
+        "backupsCount": 1,
+        "avgBrierScore": null
+      }
+    }
+  ],
+  "repairJobs": [
+    {
+      "id": "REP-CDE7AA",
+      "incidentId": "INC-45B227",
+      "targetFile": "data/evolution_sandboxes/confidence_calibrator.js",
+      "sandboxDir": "data/evolution_sandboxes/worktrees/REP-CDE7AA",
+      "branchLabel": "autofix/rep-cde7aa",
+      "riskTier": "low_reversible",
+      "status": "repaired_verified",
+      "rootCause": "Formula regression and missing boundary clamps in confidence_calibrator.js.",
+      "repairPlan": "Replace defective logic with bounded squared-error Brier calculation and bias-subtracting calibrator inside isolated worktree.",
+      "preChecksum": "95f124ee2545295a492a9ed7d61c4b8f303f63091a4a241494be5b8af27a3d9b",
+      "postChecksum": "d57ceb2c40e852339eca560add4aa7ba161148d2e670fd5915e0a987f1d31508",
+      "beforeTests": {
+        "passed": 1,
+        "failed": 6,
+        "details": [
+          {
+            "name": "security_static_guard",
+            "ok": true,
+            "message": "No unsafe API patterns detected."
+          },
+          {
+            "name": "brier_perfect_true",
+            "ok": false,
+            "message": "Expected 0, got 2"
+          },
+          {
+            "name": "brier_half_miss",
+            "ok": false,
+            "message": "Expected 0.25, got 1.5"
+          },
+          {
+            "name": "brier_clamped_over_100",
+            "ok": false,
+            "message": "Expected 0, got 2.4"
+          },
+          {
+            "name": "calibrate_subtracts_bias",
+            "ok": false,
+            "message": "Expected 50, got 70"
+          },
+          {
+            "name": "calibrate_upper_bound",
+            "ok": false,
+            "message": "Expected 99, got 120"
+          },
+          {
+            "name": "calibrate_lower_bound",
+            "ok": false,
+            "message": "Expected 1, got -5"
+          }
+        ],
+        "durationMs": 2
+      },
+      "afterTests": {
+        "passed": 7,
+        "failed": 0,
+        "details": [
+          {
+            "name": "security_static_guard",
+            "ok": true,
+            "message": "No unsafe API patterns detected."
+          },
+          {
+            "name": "brier_perfect_true",
+            "ok": true,
+            "message": "0 === 0"
+          },
+          {
+            "name": "brier_half_miss",
+            "ok": true,
+            "message": "0.25 === 0.25"
+          },
+          {
+            "name": "brier_clamped_over_100",
+            "ok": true,
+            "message": "0 === 0"
+          },
+          {
+            "name": "calibrate_subtracts_bias",
+            "ok": true,
+            "message": "50 === 50"
+          },
+          {
+            "name": "calibrate_upper_bound",
+            "ok": true,
+            "message": "99 === 99"
+          },
+          {
+            "name": "calibrate_lower_bound",
+            "ok": true,
+            "message": "1 === 1"
+          }
+        ],
+        "durationMs": 1
+      },
+      "securityCheckPassed": true,
+      "rolledBack": false,
+      "diffSummary": "Before: 1/7 pass → After: 7/7 pass",
+      "createdAt": "2026-12-23T12:42:22.373Z",
+      "completedAt": "2026-12-23T12:42:22.373Z"
+    },
+    {
+      "id": "REP-8ECF42",
+      "incidentId": "INC-45B227",
+      "targetFile": "data/evolution_sandboxes/confidence_calibrator.js",
+      "sandboxDir": "data/evolution_sandboxes/worktrees/REP-8ECF42",
+      "branchLabel": "autofix/rep-8ecf42",
+      "riskTier": "low_reversible",
+      "status": "rolled_back",
+      "rootCause": "Deliberate bad patch test returned out-of-range constants (-999, 150).",
+      "repairPlan": "Apply candidate patch in isolated worktree, execute unit/security checks, trigger auto-rollback upon failure.",
+      "preChecksum": "95f124ee2545295a492a9ed7d61c4b8f303f63091a4a241494be5b8af27a3d9b",
+      "postChecksum": "f88033d99dc9394c755e438450b349ab4fc50d4ba6d159ec309e35f90ca1211b",
+      "restoredChecksum": "95f124ee2545295a492a9ed7d61c4b8f303f63091a4a241494be5b8af27a3d9b",
+      "beforeTests": {
+        "passed": 1,
+        "failed": 6,
+        "details": [
+          {
+            "name": "security_static_guard",
+            "ok": true,
+            "message": "No unsafe API patterns detected."
+          },
+          {
+            "name": "brier_perfect_true",
+            "ok": false,
+            "message": "Expected 0, got 2"
+          },
+          {
+            "name": "brier_half_miss",
+            "ok": false,
+            "message": "Expected 0.25, got 1.5"
+          },
+          {
+            "name": "brier_clamped_over_100",
+            "ok": false,
+            "message": "Expected 0, got 2.4"
+          },
+          {
+            "name": "calibrate_subtracts_bias",
+            "ok": false,
+            "message": "Expected 50, got 70"
+          },
+          {
+            "name": "calibrate_upper_bound",
+            "ok": false,
+            "message": "Expected 99, got 120"
+          },
+          {
+            "name": "calibrate_lower_bound",
+            "ok": false,
+            "message": "Expected 1, got -5"
+          }
+        ],
+        "durationMs": 1
+      },
+      "afterTests": {
+        "passed": 1,
+        "failed": 6,
+        "details": [
+          {
+            "name": "security_static_guard",
+            "ok": true,
+            "message": "No unsafe API patterns detected."
+          },
+          {
+            "name": "brier_perfect_true",
+            "ok": false,
+            "message": "Expected 0, got -999"
+          },
+          {
+            "name": "brier_half_miss",
+            "ok": false,
+            "message": "Expected 0.25, got -999"
+          },
+          {
+            "name": "brier_clamped_over_100",
+            "ok": false,
+            "message": "Expected 0, got -999"
+          },
+          {
+            "name": "calibrate_subtracts_bias",
+            "ok": false,
+            "message": "Expected 50, got 150"
+          },
+          {
+            "name": "calibrate_upper_bound",
+            "ok": false,
+            "message": "Expected 99, got 150"
+          },
+          {
+            "name": "calibrate_lower_bound",
+            "ok": false,
+            "message": "Expected 1, got 150"
+          }
+        ],
+        "durationMs": 1
+      },
+      "securityCheckPassed": true,
+      "rolledBack": true,
+      "rollbackReason": "Validation failed (6 failed assertion(s)); automatically rolled back and verified SHA-256 95f124ee2545.",
+      "diffSummary": "Before: 1/7 pass → Bad patch: 1/7 pass → Rolled back",
+      "createdAt": "2026-12-23T12:42:22.361Z",
+      "completedAt": "2026-12-23T12:42:22.361Z"
+    }
+  ],
+  "improvementProposals": [
+    {
+      "title": "ORACLE Forecast Calibration & Outcome Logging",
+      "category": "prediction",
+      "rationale": "Only 0 resolved forecast(s) available. Logging actual outcomes enables real Brier calibration.",
+      "expectedBenefit": 9,
+      "confidencePct": 82,
+      "costScore": 2,
+      "riskScore": 1,
+      "complexityScore": 2,
+      "baselineMetric": "0 resolved",
+      "status": "proposed",
+      "requiresFounderApproval": false,
+      "id": "IMP-0A0216",
+      "priorityScore": 46.12,
+      "createdAt": "2026-12-23T12:42:22.402Z"
+    },
+    {
+      "title": "Enforce Founder Passcode & Hardened Governance Policy",
+      "category": "security",
+      "rationale": "Requiring scrypt Founder sign-off before destructive or high-privilege operations prevents unauthorized state changes.",
+      "expectedBenefit": 9,
+      "confidencePct": 95,
+      "costScore": 1,
+      "riskScore": 4,
+      "complexityScore": 2,
+      "baselineMetric": "Not yet claimed",
+      "status": "awaiting_approval",
+      "requiresFounderApproval": true,
+      "id": "IMP-C20685",
+      "priorityScore": 35.62,
+      "createdAt": "2026-12-23T12:42:22.402Z"
+    },
+    {
+      "title": "Resolve Open High-Severity Audit Incidents",
+      "category": "reliability",
+      "rationale": "1 open critical/high incident(s) require isolated sandbox repair or Founder sign-off.",
+      "expectedBenefit": 10,
+      "confidencePct": 92,
+      "costScore": 3,
+      "riskScore": 2,
+      "complexityScore": 3,
+      "baselineMetric": "1 open high/critical",
+      "status": "proposed",
+      "requiresFounderApproval": false,
+      "id": "IMP-5B733E",
+      "priorityScore": 35.38,
+      "createdAt": "2026-12-23T12:42:22.402Z"
+    },
+    {
+      "title": "Hybrid Fallback Routing Optimization",
+      "category": "latency",
+      "rationale": "Observed average latency 6937ms and error rate 0.0% across 2 calls. Tuning timeout and failover thresholds lowers tail latency.",
+      "expectedBenefit": 8,
+      "confidencePct": 78,
+      "costScore": 2,
+      "riskScore": 2,
+      "complexityScore": 3,
+      "baselineMetric": "6937ms avg · 0.0% errors",
+      "status": "proposed",
+      "requiresFounderApproval": false,
+      "id": "IMP-E352D4",
+      "priorityScore": 28.36,
+      "createdAt": "2026-12-23T12:42:22.402Z"
+    }
+  ],
+  "cycleRuns": [
+    {
+      "id": "CYC-F1739F",
+      "trigger": "manual",
+      "goal": "Continuous institutional intelligence, audit, and calibration cycle",
+      "status": "completed",
+      "stages": [
+        {
+          "stage": "OBSERVE",
+          "status": "ok",
+          "summary": "Host RAM 17.7% · 3 providers · 10 agents · 0 ORACLE events.",
+          "durationMs": 2
+        },
+        {
+          "stage": "COLLECT",
+          "status": "ok",
+          "summary": "0 intelligence signal(s) collected in last 24h; 0 research brief(s).",
+          "durationMs": 0
+        },
+        {
+          "stage": "UNDERSTAND",
+          "status": "ok",
+          "summary": "Identified 0 anomaly signal(s); top correlation tags: none yet.",
+          "durationMs": 0
+        },
+        {
+          "stage": "REMEMBER",
+          "status": "ok",
+          "summary": "Retrieved 4 relevant memories (5 total, 0 conflicting).",
+          "durationMs": 0
+        },
+        {
+          "stage": "ANALYZE",
+          "status": "ok",
+          "summary": "Sandbox health: NOMINAL; 0 pending Founder approval(s).",
+          "durationMs": 2
+        },
+        {
+          "stage": "PREDICT",
+          "status": "ok",
+          "summary": "0 forecasts (0 pending, 0 resolved, Brier=N/A).",
+          "durationMs": 0
+        },
+        {
+          "stage": "PLAN",
+          "status": "ok",
+          "summary": "No autonomous low-risk code repair required; proceed to audit & evaluation.",
+          "durationMs": 0
+        },
+        {
+          "stage": "ACT",
+          "status": "skipped",
+          "summary": "No unauthorized or unnecessary mutation performed (permission ceiling respected).",
+          "durationMs": 0
+        },
+        {
+          "stage": "AUDIT",
+          "status": "ok",
+          "summary": "AUD-97BCA8: 12 passed, 0 warned, 0 failed.",
+          "durationMs": 10
+        },
+        {
+          "stage": "EVALUATE",
+          "status": "ok",
+          "summary": "Post-action verification: sandbox 7/7 passing; avg latency 6937ms.",
+          "durationMs": 2
+        },
+        {
+          "stage": "IMPROVE",
+          "status": "ok",
+          "summary": "Ranked 4 improvement proposal(s) (4 newly generated).",
+          "durationMs": 2
+        }
+      ],
+      "startedAt": "2026-12-23T12:42:22.385Z",
+      "completedAt": "2026-12-23T12:42:22.403Z"
+    }
+  ],
+  "cycleConfig": {
+    "enabled": false,
+    "intervalMinutes": 30,
+    "maxCyclesPerHour": 4,
+    "runsInLastHour": 1,
+    "autoRepairLowRisk": true,
+    "lastRunAt": "2026-12-23T12:42:22.403Z"
+  }
+}

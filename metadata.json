@@ -1,0 +1,6 @@
+{
+  "name": "CAPODECINA MACHINA",
+  "description": "ATLIERS institutional AI intelligence and execution command center with persistent memory, multi-agent orchestration, voice interaction, grounded research, and governed workspace tools.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
